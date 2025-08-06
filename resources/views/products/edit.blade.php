@@ -1,0 +1,54 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+  <h1>Ürün Düzenle</h1>
+
+  @if($errors->any())
+  <div class="alert alert-danger">
+    <ul>
+      @foreach($errors->all() as $error)
+      <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+  @endif
+
+  <form action="{{ route('products.update', $product->id) }}" method="POST">
+    @csrf
+    @method('PUT')
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Ürün Adı</label>
+      <input type="text" name="name" id="name" class="form-control" value="{{ old('name', $product->name) }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Açıklama</label>
+      <textarea name="description" id="description"
+        class="form-control">{{ old('description', $product->description) }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Fiyat</label>
+      <input type="number" name="price" id="price" class="form-control" step="0.01"
+        value="{{ old('price', $product->price) }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="stock_quantity" class="form-label">Stok Miktarı</label>
+      <input type="number" name="stock_quantity" id="stock_quantity" class="form-control"
+        value="{{ old('stock_quantity', $product->stock_quantity) }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="category_id" class="form-label">Kategori ID</label>
+      <input type="number" name="category_id" id="category_id" class="form-control"
+        value="{{ old('category_id', $product->category_id) }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a href="{{ route('products.index') }}" class="btn btn-secondary">Geri</a>
+  </form>
+</div>
+@endsection
